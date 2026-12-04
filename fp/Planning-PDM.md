@@ -396,16 +396,6 @@ erDiagram
 9. **Aturan jumlah detail:** Setiap tabel penghubung menyimpan satu baris untuk satu pasangan entitas. Terapkan unique constraint pada pasangan FK yang sesuai, kecuali jika kebutuhan bisnis mengizinkan pengulangan.
 10. **Batasan layanan:** `reservation_services` berfungsi sebagai tabel penghubung sekaligus detail pemesanan layanan. Jika kelak dibutuhkan satu pesanan layanan dengan beberapa detail terpisah, struktur dapat dikembangkan.
 
----
 
-## 8. Batasan Ruang Lingkup
 
-Untuk mempertahankan jumlah tepat 12 tabel, beberapa data disederhanakan:
-- Kategori pelanggan disimpan sebagai atribut `customer_category` pada `customers`.
-- Tipe kamar disimpan sebagai atribut `room_type` pada `rooms`.
-- Kategori makanan disimpan sebagai atribut `category` pada `menu_items`.
-- Peran admin disimpan sebagai atribut `role` pada `admins` tanpa tabel RBAC/hak akses terpisah; akun login khusus karyawan, fasilitas kamar, ulasan, dan keluhan belum dimasukkan.
-- Ketentuan persentase dan periode diskon belum dikelola melalui tabel terpisah; diskon disederhanakan menjadi aturan bisnis aplikasi dan nilai aktual pada reservasi.
-- Data pembayaran pada rancangan ini hanya terkait reservasi; penggabungan tagihan makanan dan layanan ke pembayaran akhir memerlukan pengembangan aturan transaksi.
 
-**Kesimpulan:** Rancangan 12 tabel ini mencakup proses utama Bisnis Penginapan ITS, yaitu pelanggan, admin, karyawan, kamar, reservasi, penerapan diskon, pembayaran, pemesanan makanan, dan layanan tambahan. Tiga relasi M:N direalisasikan melalui `reservation_rooms`, `food_order_items`, dan `reservation_services`.
