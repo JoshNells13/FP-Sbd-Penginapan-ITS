@@ -156,7 +156,7 @@ erDiagram
     KARYAWAN o|--o{ PESANAN_MAKANAN : "memproses (1:N)"
 
     RESERVASI }|--|{ KAMAR : "memesan (M:N)"
-    RESERVASI ||--|{ PEMBAYARAN : "memiliki (1:1)"
+  RESERVASI ||--|| PEMBAYARAN : "memiliki (1:1)"
     RESERVASI ||--o{ PESANAN_MAKANAN : "mengajukan (1:N)"
     RESERVASI }o--o{ LAYANAN_TAMBAHAN : "menggunakan (M:N)"
 
