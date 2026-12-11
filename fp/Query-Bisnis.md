@@ -1,6 +1,4 @@
-# 10 Pertanyaan Bisnis Strategis & Kueri SQL — Bisnis Penginapan ITS
-
-Dokumen ini berisi 10 pertanyaan bisnis strategis beserta skrip kueri SQL (MySQL) berdasarkan skema [DDL.sql](DDL.sql) dan data [DML.sql](DML.sql) pada database `penginapan_its`. Kueri disusun secara berjenjang dari tingkat **Easy (3 kueri)**, **Medium (4 kueri)**, hingga **Hard (3 kueri)**.
+# 10 Query Bisnis
 
 ```sql
 USE penginapan_its;
@@ -8,9 +6,9 @@ USE penginapan_its;
 
 ---
 
-## Tingkat Easy (Kueri 1–3)
 
-### 1. Monitoring Status Reservasi, Pembayaran (1:1), dan PIC Karyawan `[Easy]`
+
+### 1. Monitoring Status Reservasi, Pembayaran (1:1), dan PIC Karyawan 
 
 - **Pertanyaan Bisnis:** Bagaimana daftar seluruh reservasi saat ini beserta data pelanggan, status pembayaran (relasi *one-to-one*), dan karyawan resepsionis yang menanganinya—termasuk reservasi mandiri via web yang belum memiliki petugas?
 - **Keputusan/Kebijakan yang Didukung:** Tim *Front Office* dapat segera menindaklanjuti reservasi berstatus `pending` yang belum terbayar atau belum memiliki petugas penanggung jawab agar meminimalkan risiko pembatalan mendadak (*no-show*) dan mencegah kamar terkunci tanpa kepastian pembayaran.
@@ -38,7 +36,7 @@ ORDER BY r.booking_date DESC;
 
 ---
 
-### 2. Inventarisasi Kamar Siap Jual untuk Tamu *Walk-In* `[Easy]`
+### 2. Inventarisasi Kamar Siap Jual untuk Tamu *Walk-In* 
 
 - **Pertanyaan Bisnis:** Kamar mana saja yang saat ini berstatus `available` beserta tipe, kapasitas tamu, lantai, dan harga dasarnya?
 - **Keputusan/Kebijakan yang Didukung:** Mempercepat proses penawaran kamar kepada tamu *walk-in* di resepsionis serta membantu manajemen menentukan kamar kosong mana yang perlu diprioritaskan untuk promosi *last-minute*.
@@ -59,7 +57,7 @@ ORDER BY floor ASC, base_price ASC;
 
 ---
 
-### 3. Ringkasan Ketersediaan dan Rata-Rata Harga Menu F&B per Kategori `[Easy]`
+### 3. Ringkasan Ketersediaan dan Rata-Rata Harga Menu F&B per Kategori 
 
 - **Pertanyaan Bisnis:** Berapa jumlah menu makanan/minuman yang sedang tersedia (`availability_status = TRUE`) dan berapa rata-rata harga jual pada setiap kategori menu?
 - **Keputusan/Kebijakan yang Didukung:** Mengevaluasi strategi penetapan harga (*pricing*) dan kelengkapan variasi menu F&B per kategori, sehingga pengelola dapat segera mengetahui kategori yang stoknya kosong (misalnya kategori `Snack`) untuk dilakukan pengadaan ulang.
@@ -78,9 +76,9 @@ ORDER BY rata_rata_harga DESC;
 
 ---
 
-## Tingkat Medium (Kueri 4–7)
 
-### 4. Analisis Kontribusi Pendapatan & Efektivitas Diskon per Kategori Pelanggan `[Medium]`
+
+### 4. Analisis Kontribusi Pendapatan & Efektivitas Diskon per Kategori Pelanggan `
 
 - **Pertanyaan Bisnis:** Kategori pelanggan mana saja yang menghasilkan total pembayaran berstatus `paid` melebihi Rp1.000.000, serta berapa rata-rata nominal diskon yang diberikan kepada masing-masing segmen?
 - **Keputusan/Kebijakan yang Didukung:** Menilai efektivitas program diskon khusus sivitas akademika dan mitra ITS terhadap realisasi pendapatan bersih, sebagai dasar penyesuaian besaran diskon maupun penguatan kerja sama dengan fakultas/institusi.
@@ -104,7 +102,7 @@ ORDER BY total_pendapatan_terbayar DESC;
 
 ---
 
-### 5. Evaluasi Tingkat Okupansi dan Pendapatan Seluruh Unit Kamar `[Medium]`
+### 5. Evaluasi Tingkat Okupansi dan Pendapatan Seluruh Unit Kamar 
 
 - **Pertanyaan Bisnis:** Bagaimana perbandingan frekuensi pemesanan, total malam terjual, dan total pendapatan dari setiap unit kamar—termasuk kamar yang belum pernah dipesan sama sekali?
 - **Keputusan/Kebijakan yang Didukung:** Mengidentifikasi kamar dengan permintaan tinggi untuk penerapan tarif dinamis (*dynamic pricing*) sekaligus mendeteksi unit yang belum laku (seperti kamar `202 Deluxe Twin`) agar dibuatkan paket promo atau evaluasi fasilitas.
@@ -126,7 +124,7 @@ ORDER BY total_pendapatan_kamar DESC, total_malam_terjual DESC;
 
 ---
 
-### 6. Analisis Performa Penjualan Menu F&B dan Deteksi Menu Kurang Laku `[Medium]`
+### 6. Analisis Performa Penjualan Menu F&B dan Deteksi Menu Kurang Laku 
 
 - **Pertanyaan Bisnis:** Menu makanan dan minuman apa saja yang menjadi penyumbang omzet F&B terbesar dan menu mana saja yang belum pernah terjual?
 - **Keputusan/Kebijakan yang Didukung:** Menentukan prioritas pengadaan bahan baku untuk menu terlaris, merancang paket bundling sarapan/makan malam, serta mengevaluasi ulang resep, harga, atau ketersediaan menu yang belum menghasilkan penjualan.
@@ -149,7 +147,7 @@ ORDER BY total_omzet_menu DESC, total_porsi_terjual DESC;
 
 ---
 
-### 7. Evaluasi Produktivitas Karyawan pada Penanganan Reservasi dan Pembayaran `[Medium]`
+### 7. Evaluasi Produktivitas Karyawan pada Penanganan Reservasi dan Pembayaran 
 
 - **Pertanyaan Bisnis:** Karyawan aktif mana saja yang telah menangani minimal satu reservasi, berapa jumlah reservasi yang ditangani, dan berapa total nilai pembayaran berstatus `paid` dari reservasi tersebut?
 - **Keputusan/Kebijakan yang Didukung:** Menjadi dasar evaluasi kinerja (*KPI*) staf *Front Office*, penjadwalan ulang *shift* pada periode ramai, serta penentuan pemberian insentif berbasis pencapaian transaksi terverifikasi.
@@ -176,9 +174,9 @@ ORDER BY total_pembayaran_terkonfirmasi DESC;
 
 ---
 
-## Tingkat Hard (Kueri 8–10)
 
-### 8. Identifikasi Reservasi Bernilai Tinggi (*High-Value Bookings*) di Atas Rata-Rata `[Hard]`
+
+### 8. Identifikasi Reservasi Bernilai Tinggi (*High-Value Bookings*) di Atas Rata-Rata `
 
 - **Pertanyaan Bisnis:** Reservasi mana saja yang memiliki `grand_total` lebih tinggi daripada rata-rata seluruh reservasi penginapan, berapa selisihnya terhadap rata-rata, dan bagaimana status pembayaran *one-to-one*-nya?
 - **Keputusan/Kebijakan yang Didukung:** Mengelompokkan tamu bernilai transaksi tinggi untuk diberikan layanan prioritas (*welcome amenity*, *early check-in*, atau program loyalitas *repeat guest*) guna mempertahankan retensi segmen paling menguntungkan.
@@ -206,7 +204,7 @@ ORDER BY r.grand_total DESC;
 
 ---
 
-### 9. Rekapitulasi Bauran Pendapatan Terpadu (*Revenue Mix*) dari Kamar, F&B, dan Layanan Tambahan `[Hard]`
+### 9. Rekapitulasi Bauran Pendapatan Terpadu (*Revenue Mix*) dari Kamar, F&B, dan Layanan Tambahan 
 
 - **Pertanyaan Bisnis:** Berapa total transaksi, total pendapatan, rata-rata nilai per transaksi, dan persentase kontribusi masing-masing lini bisnis penginapan (Reservasi Kamar terbayar, F&B, dan Layanan Tambahan)?
 - **Keputusan/Kebijakan yang Didukung:** Memberikan visibilitas penuh atas komposisi sumber pendapatan penginapan sehingga manajemen dapat menetapkan target *upselling* untuk lini non-kamar (F&B dan layanan tambahan) serta menyusun strategi paket bundling (*room + meal + airport shuttle*).
@@ -251,7 +249,7 @@ ORDER BY total_pendapatan DESC;
 
 ---
 
-### 10. Analisis Total Belanja Keseluruhan (*Total Guest Spend*) per Reservasi Tanpa Duplikasi Baris `[Hard]`
+### 10. Analisis Total Belanja Keseluruhan (*Total Guest Spend*) per Reservasi Tanpa Duplikasi Baris
 
 - **Pertanyaan Bisnis:** Berapa total pengeluaran keseluruhan setiap tamu per reservasi jika menggabungkan tagihan kamar (*one-to-one* pada `payments`), pesanan F&B (`food_orders`), dan layanan tambahan (`reservation_services`), serta reservasi mana yang belum memanfaatkan fasilitas ekstra?
 - **Keputusan/Kebijakan yang Didukung:** Memetakan nilai total belanja per tamu secara akurat (bebas *double-counting* akibat penggabungan relasi `1:N` paralel) agar manajemen dapat menargetkan penawaran *cross-selling* (seperti promo *laundry* atau paket makan) kepada tamu yang hanya memesan kamar saja.
