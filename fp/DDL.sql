@@ -4,7 +4,7 @@ CREATE DATABASE IF NOT EXISTS penginapan_its;
 USE penginapan_its;
 
 CREATE TABLE customers (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     phone VARCHAR(20) NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE customers (
 ) ENGINE=InnoDB;
 
 CREATE TABLE employees (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     employee_code VARCHAR(20) NOT NULL UNIQUE,
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
@@ -31,7 +31,7 @@ CREATE TABLE employees (
 ) ENGINE=InnoDB;
 
 CREATE TABLE rooms (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     room_number VARCHAR(10) NOT NULL UNIQUE,
     room_type VARCHAR(50) NOT NULL,
     description TEXT,
@@ -46,9 +46,9 @@ CREATE TABLE rooms (
 ) ENGINE=InnoDB;
 
 CREATE TABLE reservations (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    customer_id BIGINT NOT NULL,
-    handled_by_employee_id BIGINT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    handled_by_employee_id INT NULL,
     reservation_code VARCHAR(30) NOT NULL UNIQUE,
     booking_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     check_in_date DATE NOT NULL,
@@ -70,9 +70,9 @@ CREATE TABLE reservations (
 ) ENGINE=InnoDB;
 
 CREATE TABLE reservation_rooms (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    reservation_id BIGINT NOT NULL,
-    room_id BIGINT NOT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reservation_id INT NOT NULL,
+    room_id INT NOT NULL,
     price_per_night DECIMAL(12,2) NOT NULL,
     number_of_nights INT NOT NULL,
     subtotal DECIMAL(12,2) NOT NULL,
@@ -84,9 +84,9 @@ CREATE TABLE reservation_rooms (
 ) ENGINE=InnoDB;
 
 CREATE TABLE payments (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    reservation_id BIGINT NOT NULL,
-    received_by_employee_id BIGINT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reservation_id INT NOT NULL,
+    received_by_employee_id INT NULL,
     payment_code VARCHAR(30) NOT NULL UNIQUE,
     payment_method VARCHAR(30) NOT NULL,
     amount DECIMAL(12,2) NOT NULL,
@@ -95,13 +95,14 @@ CREATE TABLE payments (
     proof_of_payment VARCHAR(255) NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT uq_payments_reservation UNIQUE (reservation_id),
     CONSTRAINT fk_payments_reservation FOREIGN KEY (reservation_id) REFERENCES reservations(id) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_payments_employee FOREIGN KEY (received_by_employee_id) REFERENCES employees(id) ON UPDATE CASCADE ON DELETE SET NULL,
     CHECK (amount > 0)
 ) ENGINE=InnoDB;
 
 CREATE TABLE menu_items (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     category VARCHAR(40) NOT NULL,
     description TEXT,
@@ -113,9 +114,9 @@ CREATE TABLE menu_items (
 ) ENGINE=InnoDB;
 
 CREATE TABLE food_orders (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    reservation_id BIGINT NOT NULL,
-    handled_by_employee_id BIGINT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reservation_id INT NOT NULL,
+    handled_by_employee_id INT NULL,
     order_code VARCHAR(30) NOT NULL UNIQUE,
     order_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     delivery_location VARCHAR(100) NOT NULL,
@@ -129,9 +130,9 @@ CREATE TABLE food_orders (
 ) ENGINE=InnoDB;
 
 CREATE TABLE food_order_items (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    food_order_id BIGINT NOT NULL,
-    menu_item_id BIGINT NOT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    food_order_id INT NOT NULL,
+    menu_item_id INT NOT NULL,
     quantity INT NOT NULL,
     price DECIMAL(12,2) NOT NULL,
     subtotal DECIMAL(12,2) NOT NULL,
@@ -143,7 +144,7 @@ CREATE TABLE food_order_items (
 ) ENGINE=InnoDB;
 
 CREATE TABLE services (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     description TEXT,
     price DECIMAL(12,2) NOT NULL,
@@ -155,10 +156,10 @@ CREATE TABLE services (
 ) ENGINE=InnoDB;
 
 CREATE TABLE reservation_services (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    reservation_id BIGINT NOT NULL,
-    service_id BIGINT NOT NULL,
-    handled_by_employee_id BIGINT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reservation_id INT NOT NULL,
+    service_id INT NOT NULL,
+    handled_by_employee_id INT NULL,
     order_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     quantity INT NOT NULL DEFAULT 1,
     price DECIMAL(12,2) NOT NULL,

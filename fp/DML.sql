@@ -310,10 +310,20 @@ VALUES (
         2,
         'PAY-202612-003',
         'Virtual Account Mandiri',
-        610500.00,
+        1221000.00,
         '2026-12-08 08:40:00',
-        'partial',
-        '/uploads/proofs/pay_003_dp.jpg'
+        'paid',
+        '/uploads/proofs/pay_003.jpg'
+    ),
+    (
+        4,
+        NULL,
+        'PAY-202612-004',
+        'Transfer Bank BCA',
+        333000.00,
+        '2026-12-08 08:50:00',
+        'pending',
+        NULL
     );
 
 -- 7. INSERT DATA MENU_ITEMS
