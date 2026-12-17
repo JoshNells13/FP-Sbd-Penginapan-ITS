@@ -78,26 +78,36 @@ ORDER BY rata_rata_harga DESC;
 
 
 
-### 4. Analisis Kontribusi Pendapatan & Efektivitas Diskon per Kategori Pelanggan `
+### 4. Analisis Pengurangan Harga (Diskon) Khusus Pelanggan Afiliasi ITS
 
-- **Pertanyaan Bisnis:** Kategori pelanggan mana saja yang menghasilkan total pembayaran berstatus `paid` melebihi Rp1.000.000, serta berapa rata-rata nominal diskon yang diberikan kepada masing-masing segmen?
-- **Keputusan/Kebijakan yang Didukung:** Menilai efektivitas program diskon khusus sivitas akademika dan mitra ITS terhadap realisasi pendapatan bersih, sebagai dasar penyesuaian besaran diskon maupun penguatan kerja sama dengan fakultas/institusi.
+- **Pertanyaan Bisnis:** Berapa total pengurangan harga (diskon), persentase potongan efektif, serta total tagihan sebelum dan sesudah pengurangan yang dinikmati oleh masing-masing kategori pelanggan terverifikasi yang berafiliasi dengan ITS (`Dosen/Tendik ITS`, `Alumni ITS`, maupun `Tamu Institusi` kegiatan ITS)?
+- **Keputusan/Kebijakan yang Didukung:** Mengevaluasi beban subsidi diskon dan efektivitas program pengurangan tarif khusus sivitas akademika serta tamu kegiatan ITS terhadap realisasi pendapatan terbayar, sebagai dasar penentuan kuota atau penyesuaian persentase diskon ITS pada periode berikutnya.
 - **Skrip SQL:**
 
 ```sql
 SELECT
     c.customer_category,
     COUNT(r.id) AS jumlah_reservasi,
-    SUM(p.amount) AS total_pendapatan_terbayar,
-    ROUND(AVG(r.discount_amount), 2) AS rata_rata_diskon,
-    ROUND(AVG(p.amount), 2) AS rata_rata_pembayaran
+    SUM(r.subtotal) AS total_harga_sebelum_diskon,
+    SUM(r.discount_amount) AS total_pengurangan_diskon,
+    SUM(r.subtotal - r.discount_amount) AS total_setelah_pengurangan,
+    ROUND(
+        (SUM(r.discount_amount) * 100.0) / SUM(r.subtotal),
+        2
+    ) AS persentase_pengurangan,
+    SUM(p.amount) AS total_pendapatan_terbayar
 FROM customers c
 INNER JOIN reservations r ON c.id = r.customer_id
 INNER JOIN payments p ON r.id = p.reservation_id
-WHERE p.payment_status = 'paid'
+WHERE c.verification_status = 'verified'
+  AND (
+      c.customer_category LIKE '%ITS%'
+      OR c.affiliation_detail LIKE '%ITS%'
+  )
+  AND p.payment_status = 'paid'
 GROUP BY c.customer_category
-HAVING SUM(p.amount) > 1000000
-ORDER BY total_pendapatan_terbayar DESC;
+HAVING SUM(r.discount_amount) > 0
+ORDER BY total_pengurangan_diskon DESC;
 ```
 
 ---
@@ -176,7 +186,7 @@ ORDER BY total_pembayaran_terkonfirmasi DESC;
 
 
 
-### 8. Identifikasi Reservasi Bernilai Tinggi (*High-Value Bookings*) di Atas Rata-Rata `
+### 8. Identifikasi Reservasi Bernilai Tinggi (*High-Value Bookings*) di Atas Rata-Rata
 
 - **Pertanyaan Bisnis:** Reservasi mana saja yang memiliki `grand_total` lebih tinggi daripada rata-rata seluruh reservasi penginapan, berapa selisihnya terhadap rata-rata, dan bagaimana status pembayaran *one-to-one*-nya?
 - **Keputusan/Kebijakan yang Didukung:** Mengelompokkan tamu bernilai transaksi tinggi untuk diberikan layanan prioritas (*welcome amenity*, *early check-in*, atau program loyalitas *repeat guest*) guna mempertahankan retensi segmen paling menguntungkan.

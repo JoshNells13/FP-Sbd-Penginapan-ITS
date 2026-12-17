@@ -1,4 +1,4 @@
-USE penginapan_its
+USE penginapan_its;
 
 -- 1
 SELECT
@@ -53,20 +53,30 @@ ORDER BY rata_rata_harga DESC;
 SELECT
     c.customer_category,
     COUNT(r.id) AS jumlah_reservasi,
-    SUM(p.amount) AS total_pendapatan_terbayar,
-    ROUND(AVG(r.discount_amount), 2) AS rata_rata_diskon,
-    ROUND(AVG(p.amount), 2) AS rata_rata_pembayaran
+    SUM(r.subtotal) AS total_harga_sebelum_diskon,
+    SUM(r.discount_amount) AS total_pengurangan_diskon,
+    SUM(r.subtotal - r.discount_amount) AS total_setelah_pengurangan,
+    ROUND(
+        (SUM(r.discount_amount) * 100.0) / SUM(r.subtotal),
+        2
+    ) AS persentase_pengurangan,
+    SUM(p.amount) AS total_pendapatan_terbayar
 FROM
     customers c
     INNER JOIN reservations r ON c.id = r.customer_id
     INNER JOIN payments p ON r.id = p.reservation_id
 WHERE
-    p.payment_status = 'paid'
+    c.verification_status = 'verified'
+    AND (
+        c.customer_category LIKE '%ITS%'
+        OR c.affiliation_detail LIKE '%ITS%'
+    )
+    AND p.payment_status = 'paid'
 GROUP BY
     c.customer_category
 HAVING
-    SUM(p.amount) > 1000000
-ORDER BY total_pendapatan_terbayar DESC;
+    SUM(r.discount_amount) > 0
+ORDER BY total_pengurangan_diskon DESC;
 
 -- 5
 SELECT
