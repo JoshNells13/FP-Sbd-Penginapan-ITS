@@ -55,9 +55,13 @@ SELECT
     COUNT(r.id) AS jumlah_reservasi,
     SUM(r.subtotal) AS total_harga_sebelum_diskon,
     SUM(r.discount_amount) AS total_pengurangan_diskon,
-    SUM(r.subtotal - r.discount_amount) AS total_setelah_pengurangan,
+    SUM(
+        r.subtotal - r.discount_amount
+    ) AS total_setelah_pengurangan,
     ROUND(
-        (SUM(r.discount_amount) * 100.0) / SUM(r.subtotal),
+        (
+            SUM(r.discount_amount) * 100.0
+        ) / SUM(r.subtotal),
         2
     ) AS persentase_pengurangan,
     SUM(p.amount) AS total_pendapatan_terbayar
